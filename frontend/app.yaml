@@ -1,0 +1,22 @@
+# Nama service agar tidak menimpa aplikasi teman yang memakai project ID sama
+service: frontend-123230190
+runtime: nodejs20
+
+# Setting mesin paling kecil (F1) dan limit 1 instance untuk menghemat biaya (Free Tier)
+instance_class: F1
+automatic_scaling:
+  max_instances: 1
+
+# Karena ini adalah aplikasi React Vite (Single Page Application),
+# kita mengarahkan semua traffic ke file statis hasil build di folder 'dist'.
+
+handlers:
+  # Melayani semua file statis seperti CSS, JS, Gambar, dll
+  - url: /(.*\..+)$
+    static_files: dist/\1
+    upload: dist/(.*\..+)$
+
+  # Catch-all: Mengarahkan semua rute lainnya ke index.html untuk React Router / SPA logic
+  - url: /.*
+    static_files: dist/index.html
+    upload: dist/index.html
